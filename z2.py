@@ -311,6 +311,12 @@ model = load_model()
 ctx = webrtc_streamer(
     key="samapta-webrtc",
     mode=WebRtcMode.SENDRECV,
+    rtc_configuration={
+        "iceServers": [
+            {"urls": ["stun:stun.l.google.com:19302"]},
+            {"urls": ["stun:stun1.l.google.com:19302"]},
+        ]
+    },
     video_processor_factory=lambda: SamaptaProcessor(model),
     media_stream_constraints={"video": True, "audio": False},
     async_processing=True,
